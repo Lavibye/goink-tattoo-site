@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth bg-[#14161F] text-[#F3F4F8] overflow-x-hidden">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>GOINK // Cyber-Realism & Abstract Tattoo Atelier</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="tailwind.config.js"></script>
+
+  <!-- Three.js + Lucide Icons + GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+   <link rel="stylesheet" href="styles.css">
+
+</head>
+<body class="blueprint-grid antialiased selection:bg-accentLime selection:text-nightBase text-sm sm:text-base md:text-lg relative">
+
+  <!-- CURSOR SPOTLIGHT -->
+  <div id="cursor-spotlight" class="fixed inset-0 z-0 pointer-events-none"></div>
+
+  <!-- DYNAMIC HUD SCROLL TRACKER -->
+  <aside class="fixed right-3 sm:right-5 top-1/2 -translate-y-1/2 z-40 hidden 2xl:flex flex-col items-end gap-3 font-mono text-[11px] select-none">
+    <div class="bg-nightCard/90 border border-nightBorder px-2.5 py-1 rounded-lg shadow-card backdrop-blur-md flex items-center gap-1.5 text-slateText">
+      <span class="w-1.5 h-1.5 rounded-full bg-accentLime animate-ping"></span>
+      <span id="hud-percentage" class="font-bold text-accentLime text-xs">00%</span>
+    </div>
+
+    <div class="relative bg-nightCard/80 border border-nightBorder p-2 rounded-2xl shadow-card backdrop-blur-md flex flex-col items-center gap-3">
+      <div class="absolute left-1/2 -translate-x-1/2 top-3 bottom-3 w-[2px] bg-nightBorder/60 rounded-full overflow-hidden">
+        <div id="hud-rail-fill" class="w-full bg-accentLime h-0 transition-all duration-100 shadow-hud-glow"></div>
+      </div>
+
+      <a href="#hero" data-section="hero" class="hud-marker relative z-10 w-7 h-7 rounded-xl bg-nightSubtle border border-nightBorder flex items-center justify-center text-[10px] text-slateText hover:border-accentLime hover:text-white transition-all group" title="Top">
+        <span>00</span>
+        <span class="absolute right-9 bg-nightCard border border-nightBorder px-2 py-0.5 rounded text-[10px] text-white opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity whitespace-nowrap">TOP</span>
+      </a>
+
+      <a href="#assembly-section" data-section="assembly-section" class="hud-marker relative z-10 w-7 h-7 rounded-xl bg-nightSubtle border border-nightBorder flex items-center justify-center text-[10px] text-slateText hover:border-accentLime hover:text-white transition-all group" title="Cyber Blueprint">
+        <span>01</span>
+        <span class="absolute right-9 bg-nightCard border border-nightBorder px-2 py-0.5 rounded text-[10px] text-white opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity whitespace-nowrap">01. BLUEPRINT</span>
+      </a>
+
+      <a href="#tetris-stack-section" data-section="tetris-stack-section" class="hud-marker relative z-10 w-7 h-7 rounded-xl bg-nightSubtle border border-nightBorder flex items-center justify-center text-[10px] text-slateText hover:border-accentLime hover:text-white transition-all group" title="Process Matrix">
+        <span>02</span>
+        <span class="absolute right-9 bg-nightCard border border-nightBorder px-2 py-0.5 rounded text-[10px] text-white opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity whitespace-nowrap">02. PROCESS</span>
+      </a>
+
+      <a href="#configurator" data-section="configurator" class="hud-marker relative z-10 w-7 h-7 rounded-xl bg-nightSubtle border border-nightBorder flex items-center justify-center text-[10px] text-slateText hover:border-accentLime hover:text-white transition-all group" title="Estimator">
+        <span>03</span>
+        <span class="absolute right-9 bg-nightCard border border-nightBorder px-2 py-0.5 rounded text-[10px] text-white opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity whitespace-nowrap">03. ESTIMATOR</span>
+      </a>
+
+      <a href="#gallery" data-section="gallery" class="hud-marker relative z-10 w-7 h-7 rounded-xl bg-nightSubtle border border-nightBorder flex items-center justify-center text-[10px] text-slateText hover:border-accentLime hover:text-white transition-all group" title="Cyber Archive">
+        <span>04</span>
+        <span class="absolute right-9 bg-nightCard border border-nightBorder px-2 py-0.5 rounded text-[10px] text-white opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity whitespace-nowrap">04. ARCHIVE</span>
+      </a>
+
+      <a href="#timeline-section" data-section="timeline-section" class="hud-marker relative z-10 w-7 h-7 rounded-xl bg-nightSubtle border border-nightBorder flex items-center justify-center text-[10px] text-slateText hover:border-accentLime hover:text-white transition-all group" title="Healing Cycle">
+        <span>05</span>
+        <span class="absolute right-9 bg-nightCard border border-nightBorder px-2 py-0.5 rounded text-[10px] text-white opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity whitespace-nowrap">05. HEALING</span>
+      </a>
+
+      <a href="#artists" data-section="artists" class="hud-marker relative z-10 w-7 h-7 rounded-xl bg-nightSubtle border border-nightBorder flex items-center justify-center text-[10px] text-slateText hover:border-accentLime hover:text-white transition-all group" title="Guild Masters">
+        <span>06</span>
+        <span class="absolute right-9 bg-nightCard border border-nightBorder px-2 py-0.5 rounded text-[10px] text-white opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity whitespace-nowrap">06. MASTERS</span>
+      </a>
+
+      <a href="#faq" data-section="faq" class="hud-marker relative z-10 w-7 h-7 rounded-xl bg-nightSubtle border border-nightBorder flex items-center justify-center text-[10px] text-slateText hover:border-accentLime hover:text-white transition-all group" title="FAQ">
+        <span>07</span>
+        <span class="absolute right-9 bg-nightCard border border-nightBorder px-2 py-0.5 rounded text-[10px] text-white opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity whitespace-nowrap">07. FAQ</span>
+      </a>
+    </div>
+
+    <a href="#hero" class="w-7 h-7 rounded-lg bg-nightCard border border-nightBorder hover:border-accentLime flex items-center justify-center text-slateText hover:text-white transition-colors shadow-card" title="Back to top">
+      <i data-lucide="arrow-up" class="w-3.5 h-3.5 text-accentLime"></i>
+    </a>
+  </aside>
+
+  <!-- HEADER -->
+  <header class="fixed top-0 inset-x-0 z-40 px-4 sm:px-8 lg:px-12 2xl:px-20 py-3 sm:py-4 flex items-center justify-between pointer-events-none bg-[#14161F]/90 backdrop-blur-xl border-b border-nightBorder/60 shadow-2xl">
+    <div id="logo-trigger-area" class="pointer-events-auto flex items-center gap-2.5 sm:gap-3.5 group cursor-pointer text-left select-none touch-manipulation">
+      <div class="relative w-10 h-10 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-accentLime text-nightBase flex items-center justify-center font-black text-lg sm:text-xl tracking-tighter shadow-lime-glow group-hover:scale-105 transition-transform overflow-hidden shrink-0">
+        <span class="group-hover:opacity-0 transition-opacity duration-200">G.</span>
+        <div class="absolute inset-0 flex flex-col items-center justify-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+          <span class="logo-burger-bar bar-1 w-3.5 h-0.5 bg-nightBase rounded-full"></span>
+          <span class="logo-burger-bar bar-2 w-3.5 h-0.5 bg-nightBase rounded-full"></span>
+        </div>
+      </div>
+      
+      <div class="flex flex-col">
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <span class="font-extrabold text-xl sm:text-2xl md:text-3xl tracking-tight text-white uppercase leading-none group-hover:text-accentLime transition-colors">GOINK</span>
+          <span class="font-mono text-[8px] sm:text-[9px] bg-nightCard border border-nightBorder px-1.5 py-0.5 rounded text-slateText group-hover:border-accentLime group-hover:text-accentLime transition-colors">MENU</span>
+        </div>
+        <span class="font-mono text-[9px] sm:text-[10px] text-slateText tracking-wider sm:tracking-widest mt-0.5 uppercase hidden xs:inline-block">Cyber-Realism & Abstract Ink</span>
+      </div>
+    </div>
+
+    <div class="pointer-events-auto flex items-center gap-2 sm:gap-4">
+      <button onclick="toggleModal(true)" class="bg-accentLime md:bg-white/10 hover:bg-accentLime text-nightBase md:text-white hover:text-nightBase border border-transparent md:border-white/20 px-4 sm:px-6 py-2 sm:py-2.5 rounded-full font-bold text-[11px] sm:text-xs uppercase tracking-wider transition-all active:scale-95 shadow-lime-glow md:shadow-card">
+        Book Session
+      </button>
+    </div>
+  </header>
+
+  <!-- LEFT-SIDE SLIDE-IN NAVIGATION DRAWER -->
+  <div id="side-drawer" class="fixed inset-0 z-50 transition-all duration-300 opacity-0 pointer-events-none invisible" style="transition: opacity 0.35s ease, visibility 0.35s ease;">
+    <div id="drawer-backdrop" class="absolute inset-0 bg-black/75 backdrop-blur-md cursor-pointer"></div>
+
+    <div id="drawer-panel" class="absolute top-0 left-0 h-full w-[85vw] sm:w-full max-w-sm sm:max-w-md bg-white text-[#111215] p-6 sm:p-10 md:p-12 flex flex-col justify-between shadow-drawer-left transform -translate-x-full transition-transform duration-400 ease-out overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-gray-100 pb-4 sm:pb-6">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-black text-white flex items-center justify-center font-bold text-xs tracking-tight">G.</div>
+          <span class="font-bold text-sm sm:text-base tracking-tight uppercase">GOINK Navigation</span>
+        </div>
+        <button onclick="closeMenuNow()" class="w-9 h-9 rounded-full hover:bg-gray-100 flex items-center justify-center text-gray-700 hover:text-black transition-colors" title="Close Menu">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <nav class="space-y-3 sm:space-y-4 my-auto text-left py-4 sm:py-6 font-bold text-lg sm:text-xl md:text-2xl tracking-tight">
+        <div><a href="#hero" onclick="closeMenuNow()" class="hover:text-accentCoral transition-colors block py-1">Main Blueprint</a></div>
+        <div><a href="#assembly-section" onclick="closeMenuNow()" class="hover:text-accentCoral transition-colors block py-1">01. Grid Assembly</a></div>
+        <div><a href="#tetris-stack-section" onclick="closeMenuNow()" class="hover:text-accentCoral transition-colors block py-1">02. Process Matrix</a></div>
+        <div><a href="#configurator" onclick="closeMenuNow()" class="hover:text-accentCoral transition-colors block py-1">03. Session Estimator</a></div>
+        <div><a href="#gallery" onclick="closeMenuNow()" class="hover:text-accentCoral transition-colors block py-1">04. Cyber Archive</a></div>
+        <div><a href="#timeline-section" onclick="closeMenuNow()" class="hover:text-accentCoral transition-colors block py-1">05. Bio-Lock Healing</a></div>
+        <div><a href="#artists" onclick="closeMenuNow()" class="hover:text-accentCoral transition-colors block py-1">06. Resident Masters</a></div>
+        <div><a href="#reviews" onclick="closeMenuNow()" class="hover:text-accentCoral transition-colors block py-1">07. Client Logs</a></div>
+        <div><a href="#faq" onclick="closeMenuNow()" class="hover:text-accentCoral transition-colors block py-1">08. Technical FAQ</a></div>
+      </nav>
+
+      <div class="border-t border-gray-100 pt-4 sm:pt-6 space-y-4">
+        <div class="flex items-center gap-3">
+          <a href="#" class="w-9 h-9 rounded-xl border border-gray-200 hover:border-black flex items-center justify-center font-mono font-bold text-xs hover:bg-black hover:text-white transition-all">IG</a>
+          <a href="#" class="w-9 h-9 rounded-xl border border-gray-200 hover:border-black flex items-center justify-center font-mono font-bold text-xs hover:bg-black hover:text-white transition-all">TG</a>
+          <a href="#" class="w-9 h-9 rounded-xl border border-gray-200 hover:border-black flex items-center justify-center font-mono font-bold text-xs hover:bg-black hover:text-white transition-all">BE</a>
+        </div>
+        <div class="flex items-center justify-between font-mono text-[11px] text-gray-500 font-semibold">
+          <span>KYIV ATELIER • 2026</span>
+          <div class="flex items-center gap-2">
+            <span class="text-black font-bold">EN</span>
+            <span>/</span>
+            <span class="hover:text-black cursor-pointer">UA</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. FULL-WIDTH HERO SECTION -->
+  <section id="hero" class="relative h-screen min-h-[660px] max-h-[1050px] flex flex-col justify-between items-center text-center px-4 sm:px-8 lg:px-12 2xl:px-20 pt-16 sm:pt-20 pb-4 sm:pb-6 max-w-[1700px] mx-auto z-10">
+    
+    <!-- FULL-SCREEN THREE.JS OVERLAY -->
+    <div id="full-viewport-3d" class="absolute inset-0 w-full h-full pointer-events-none z-20 overflow-visible"></div>
+
+    <!-- Status Pill -->
+    <div class="inline-flex items-center gap-2 bg-nightCard/90 border border-nightBorder shadow-sm px-3.5 sm:px-4 py-1.5 rounded-full font-mono text-[10px] sm:text-xs text-accentLime font-bold tracking-wider uppercase backdrop-blur-md mb-2 relative z-10">
+      <span class="w-1.5 h-1.5 rounded-full bg-accentLime animate-pulse"></span>
+      SYSTEM OPERATIONAL • KYIV PODIL
+    </div>
+
+    <div class="my-auto flex flex-col items-center justify-center w-full max-w-4xl 2xl:max-w-5xl relative z-10">
+      
+      <!-- CRISP TYPOGRAPHIC WORDMARK: GOINK -->
+      <div id="goink-box" class="flex items-center justify-center gap-1 sm:gap-2.5 text-6xl sm:text-8xl md:text-9xl font-black font-sans uppercase tracking-tight text-white select-none">
+        <span id="char-G" class="tattoo-letter inline-block">G</span>
+        <span id="char-O" class="tattoo-letter inline-block">O</span>
+        <span id="char-I" class="tattoo-letter inline-block">I</span>
+        <span id="char-N" class="tattoo-letter inline-block">N</span>
+        <span id="char-K" class="tattoo-letter inline-block">K</span>
+      </div>
+
+      <!-- Main Headline -->
+      <h1 class="font-extrabold text-3xl sm:text-5xl md:text-6xl lg:text-[4.2rem] 2xl:text-[5.2rem] tracking-tight text-white leading-[0.92] uppercase font-sans mt-2 sm:mt-4">
+        OBSIDIAN <span class="text-accentLime">ENGINEERING.</span>
+      </h1>
+
+      <p class="text-slateText text-xs sm:text-sm md:text-base 2xl:text-lg max-w-lg 2xl:max-w-xl mx-auto leading-relaxed font-normal px-2 mt-3 sm:mt-4">
+        Cyber-realism and abstract tattoo systems engineered for living skin. 3D chrome mechanics, glitch graphics, and full-width structural slabs.
+      </p>
+
+      <div class="flex flex-col xs:flex-row items-center justify-center gap-2.5 sm:gap-3.5 pt-3 sm:pt-4 w-full max-w-md mx-auto">
+        <button onclick="toggleModal(true)" class="w-full xs:w-auto bg-accentLime hover:bg-accentLime/90 text-nightBase font-mono font-bold text-xs sm:text-sm uppercase px-6 sm:px-8 py-3 sm:py-3.5 rounded-xl shadow-lime-glow transition-transform active:scale-95">
+          ASSEMBLE SESSION
+        </button>
+        <a href="#gallery" class="w-full xs:w-auto bg-nightCard/90 hover:bg-nightSubtle border border-nightBorder text-white font-mono font-bold text-xs sm:text-sm uppercase px-6 sm:px-8 py-3 sm:py-3.5 rounded-xl shadow-card transition-colors text-center">
+          VIEW MASTERWORKS
+        </a>
+      </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="flex flex-col items-center gap-1.5 pt-1 relative z-10">
+      <span class="font-mono text-[9px] sm:text-[10px] uppercase tracking-widest text-slateText/70 font-medium">
+        SCROLL DOWN TO TRIGGER ASSEMBLY
+      </span>
+      <a href="#assembly-section" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-nightCard border border-nightBorder shadow-card flex items-center justify-center hover:border-accentLime transition-colors group">
+        <i data-lucide="arrow-down" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white group-hover:text-accentLime transition-colors animate-bounce"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- 2. ULTRA-WIDE BLUEPRINT GRID ASSEMBLY -->
+  <section id="assembly-section" class="relative w-full py-16 sm:py-24 px-4 sm:px-8 lg:px-12 2xl:px-20 max-w-[1720px] mx-auto z-10">
+    <div class="lg:hidden mb-8 space-y-2">
+      <span class="font-mono text-xs text-accentLime font-bold tracking-wider">[ 01. BLUEPRINT CORE ]</span>
+      <h2 class="font-extrabold text-2xl sm:text-3xl text-white tracking-tight">Kinetic Anatomy Matrix</h2>
+    </div>
+
+    <div id="assembly-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 lg:grid-rows-6 gap-4 sm:gap-6 relative lg:h-[720px] 2xl:h-[780px]">
+      
+      <div class="sm:col-span-2 lg:col-span-8 lg:row-span-4 rounded-3xl">
+        <div id="block-1" class="will-snap w-full h-full bg-nightCard border border-nightBorder rounded-2xl p-6 sm:p-10 lg:p-12 2xl:p-14 flex flex-col justify-between shadow-card relative">
+          <div class="flex justify-between items-start mb-4 lg:mb-0">
+            <span class="font-mono text-xs sm:text-sm lg:text-base text-accentLime font-bold tracking-wider">[ 01. CYBER-REALISM MATRIX ]</span>
+            <span class="font-mono text-xs sm:text-sm text-accentLime bg-accentLime/10 border border-accentLime/30 px-3 py-1 rounded-lg font-bold">LOCKED_IN</span>
+          </div>
+          <div class="my-4 sm:my-6">
+            <h2 class="font-extrabold text-2xl sm:text-4xl lg:text-5xl 2xl:text-6xl tracking-tight text-white leading-tight">
+              3D Chrome & Glitch Mechanics
+            </h2>
+            <p class="text-slateText text-sm sm:text-base lg:text-lg 2xl:text-xl mt-3 sm:mt-5 max-w-3xl leading-relaxed">
+              We fuse hyper-detailed 3D sci-fi realism with sub-surface optical shadows and abstract cyber-glyphs. Liquid chrome reflections and glitch geometries lock seamlessly onto your muscle contours without kinetic distortion.
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-4 sm:pt-6 border-t border-nightBorder font-mono text-xs sm:text-sm lg:text-base text-slateText">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-accentLime shrink-0"></i> Subdermal depth & 3D micro-contrast tolerance: 0.18 mm
+          </div>
+        </div>
+      </div>
+
+      <div class="sm:col-span-2 lg:col-span-4 lg:row-span-4 rounded-3xl min-h-[300px] sm:min-h-[360px] lg:min-h-0">
+        <div id="block-2" class="will-snap w-full h-full bg-nightCard border border-nightBorder rounded-2xl overflow-hidden relative shadow-card group">
+          <img src="https://i.pinimg.com/originals/01/b0/9d/01b09d0bea6318d6505d297082e9bf80.jpg" 
+               onerror="this.src='https://i.pinimg.com/736x/01/b0/9d/01b09d0bea6318d6505d297082e9bf80.jpg'"
+               class="tattoo-hd-render w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Cyber-Sigilism Spine Exoskeleton" />
+          <div class="absolute inset-0 bg-gradient-to-t from-nightBase/95 via-nightBase/20 to-transparent flex flex-col justify-end p-6 sm:p-8 text-white">
+            <span class="font-mono text-xs uppercase font-bold text-accentLime">Cyber-Sigilism // Dorsal Flow</span>
+            <div class="font-bold text-base sm:text-xl uppercase mt-1">Full Spine Obsidian Exoskeleton (14h)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-span-1 lg:col-span-4 lg:row-span-2 rounded-3xl">
+        <div id="block-3" class="will-snap w-full h-full bg-nightCard border border-nightBorder rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-card">
+          <span class="font-mono text-xs text-slateText uppercase font-semibold">Cleanroom Protocol</span>
+          <div class="flex items-baseline gap-3 my-2">
+            <span class="font-extrabold text-3xl sm:text-4xl 2xl:text-5xl text-white">ISO-9</span>
+            <span class="text-xs sm:text-sm text-accentLime font-mono font-bold">Medical Standard</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-span-1 lg:col-span-4 lg:row-span-2 rounded-3xl">
+        <div id="block-4" class="will-snap w-full h-full bg-accentLime text-nightBase rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-lime-glow cursor-pointer hover:bg-accentLime/90 transition-colors" onclick="toggleModal(true)">
+          <div class="flex justify-between items-center">
+            <span class="font-mono text-xs text-white bg-nightBase px-3 py-0.5 rounded font-bold">OPEN SLOT</span>
+            <i data-lucide="arrow-up-right" class="w-6 h-6 text-nightBase"></i>
+          </div>
+          <div class="font-bold text-base sm:text-xl 2xl:text-2xl uppercase leading-tight mt-2">Reserve Blueprint</div>
+        </div>
+      </div>
+
+      <div class="col-span-1 sm:col-span-2 lg:col-span-4 lg:row-span-2 rounded-3xl">
+        <div id="block-5" class="will-snap w-full h-full bg-nightCard border border-nightBorder rounded-2xl p-6 sm:p-8 flex items-center justify-between shadow-card">
+          <div>
+            <div class="font-mono text-xs text-slateText uppercase font-semibold">Available Window</div>
+            <div class="font-bold text-base sm:text-xl 2xl:text-2xl text-white mt-1">September 2026</div>
+          </div>
+          <div class="flex -space-x-2">
+            <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-full border-2 border-nightCard bg-nightSubtle flex items-center justify-center text-slateText/60">
+              <i data-lucide="user" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+            </div>
+            <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-full border-2 border-nightCard bg-nightSubtle flex items-center justify-center text-slateText/60">
+              <i data-lucide="user" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 3. PROCESS MATRIX -->
+  <section id="tetris-stack-section" class="py-16 sm:py-24 md:py-28 px-4 sm:px-8 lg:px-12 2xl:px-20 max-w-[1720px] mx-auto border-t border-nightBorder z-10 relative">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-16 gap-4 sm:gap-6">
+      <div>
+        <span class="font-mono text-xs sm:text-sm text-accentLime font-bold tracking-widest">[ 02. FULL-WIDTH PROCESS MATRIX ]</span>
+        <h2 class="font-extrabold text-2xl sm:text-4xl md:text-5xl 2xl:text-6xl text-white tracking-tight mt-1.5 sm:mt-2">
+          Interlocking Protocol Slabs
+        </h2>
+      </div>
+      <div class="font-mono text-[11px] sm:text-xs md:text-sm text-slateText flex items-center gap-2">
+        <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-accentLime animate-pulse shrink-0"></span>
+        <span>STATUS: 4/4 ROWS LOCKED</span>
+      </div>
+    </div>
+
+    <div class="space-y-4 sm:space-y-6 w-full" id="tetris-slabs-container">
+      <div class="tetris-slab w-full bg-nightCard border-2 border-nightBorder rounded-2xl sm:rounded-3xl p-5 sm:p-8 lg:p-10 2xl:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5 sm:gap-6 shadow-card transition-all" data-drop="left">
+        <div class="flex items-start sm:items-center gap-4 sm:gap-8 w-full lg:w-auto">
+          <div class="w-12 h-12 sm:w-18 sm:h-18 lg:w-20 lg:h-20 rounded-xl sm:rounded-2xl bg-nightSubtle border border-nightBorder text-accentLime font-mono font-extrabold text-lg sm:text-2xl lg:text-3xl flex items-center justify-center shrink-0">01</div>
+          <div>
+            <div class="font-mono text-[10px] sm:text-xs text-accentLime uppercase tracking-wider font-bold">ROW 01 // 3D CYBER BLUEPRINT</div>
+            <h3 class="font-extrabold text-lg sm:text-2xl 2xl:text-4xl text-white mt-0.5 sm:mt-1">Cyber-Realism Anatomical Stencil</h3>
+            <p class="text-slateText text-xs sm:text-base 2xl:text-lg mt-1.5 sm:mt-2 max-w-4xl leading-relaxed">
+              High-resolution 3D mesh scanning of your muscle group to create an adaptive stencil that never pinches or stretches during movement.
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5 sm:gap-3 shrink-0 font-mono text-[10px] sm:text-xs sm:text-sm self-end lg:self-center">
+          <span class="bg-nightSubtle px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg sm:rounded-xl border border-nightBorder text-slateText">RES: 0.1MM</span>
+          <span class="bg-accentLime/10 text-accentLime border border-accentLime/30 px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg sm:rounded-xl font-bold">LOCKED</span>
+        </div>
+      </div>
+
+      <div class="tetris-slab w-full bg-nightCard border-2 border-nightBorder rounded-2xl sm:rounded-3xl p-5 sm:p-8 lg:p-10 2xl:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5 sm:gap-6 shadow-card transition-all" data-drop="right">
+        <div class="flex items-start sm:items-center gap-4 sm:gap-8 w-full lg:w-auto">
+          <div class="w-12 h-12 sm:w-18 sm:h-18 lg:w-20 lg:h-20 rounded-xl sm:rounded-2xl bg-nightSubtle border border-nightBorder text-accentCoral font-mono font-extrabold text-lg sm:text-2xl lg:text-3xl flex items-center justify-center shrink-0">02</div>
+          <div>
+            <div class="font-mono text-[10px] sm:text-xs text-accentCoral uppercase tracking-wider font-bold">ROW 02 // ABSTRACT GLYPHS</div>
+            <h3 class="font-extrabold text-lg sm:text-2xl 2xl:text-4xl text-white mt-0.5 sm:mt-1">Abstract Parametric Linework</h3>
+            <p class="text-slateText text-xs sm:text-base 2xl:text-lg mt-1.5 sm:mt-2 max-w-4xl leading-relaxed">
+              Kwadron medical cartridges locked to a uniform 1.8mm depth ensure razor-sharp boundaries that maintain structural definition over decades.
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5 sm:gap-3 shrink-0 font-mono text-[10px] sm:text-xs sm:text-sm self-end lg:self-center">
+          <span class="bg-nightSubtle px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg sm:rounded-xl border border-nightBorder text-slateText">0.25MM 3RL</span>
+          <span class="bg-accentCoral/10 text-accentCoral border border-accentCoral/30 px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg sm:rounded-xl font-bold">LOCKED</span>
+        </div>
+      </div>
+
+      <div class="tetris-slab w-full bg-nightCard border-2 border-nightBorder rounded-2xl sm:rounded-3xl p-5 sm:p-8 lg:p-10 2xl:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5 sm:gap-6 shadow-card transition-all" data-drop="left">
+        <div class="flex items-start sm:items-center gap-4 sm:gap-8 w-full lg:w-auto">
+          <div class="w-12 h-12 sm:w-18 sm:h-18 lg:w-20 lg:h-20 rounded-xl sm:rounded-2xl bg-nightSubtle border border-nightBorder text-accentCyan font-mono font-extrabold text-lg sm:text-2xl lg:text-3xl flex items-center justify-center shrink-0">03</div>
+          <div>
+            <div class="font-mono text-[10px] sm:text-xs text-accentCyan uppercase tracking-wider font-bold">ROW 03 // 3D CHROME SATURATION</div>
+            <h3 class="font-extrabold text-lg sm:text-2xl 2xl:text-4xl text-white mt-0.5 sm:mt-1">Liquid Chrome & Pitch Black Infill</h3>
+            <p class="text-slateText text-xs sm:text-base 2xl:text-lg mt-1.5 sm:mt-2 max-w-4xl leading-relaxed">
+              Multi-pass black packing with triple-black Japanese vegan ink and optical white chrome highlights for authentic 3D reflections.
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5 sm:gap-3 shrink-0 font-mono text-[10px] sm:text-xs sm:text-sm self-end lg:self-center">
+          <span class="bg-nightSubtle px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg sm:rounded-xl border border-nightBorder text-slateText">100% PITCH</span>
+          <span class="bg-accentCyan/10 text-accentCyan border border-accentCyan/30 px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg sm:rounded-xl font-bold">LOCKED</span>
+        </div>
+      </div>
+
+      <div class="tetris-slab w-full bg-nightCard border-2 border-nightBorder rounded-2xl sm:rounded-3xl p-5 sm:p-8 lg:p-10 2xl:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5 sm:gap-6 shadow-card transition-all" data-drop="right">
+        <div class="flex items-start sm:items-center gap-4 sm:gap-8 w-full lg:w-auto">
+          <div class="w-12 h-12 sm:w-18 sm:h-18 lg:w-20 lg:h-20 rounded-xl sm:rounded-2xl bg-nightSubtle border border-nightBorder text-accentLime font-mono font-extrabold text-lg sm:text-2xl lg:text-3xl flex items-center justify-center shrink-0">04</div>
+          <div>
+            <div class="font-mono text-[10px] sm:text-xs text-accentLime uppercase tracking-wider font-bold">ROW 04 // BIO-LOCK FINALIZATION</div>
+            <h3 class="font-extrabold text-lg sm:text-2xl 2xl:text-4xl text-white mt-0.5 sm:mt-1">Dermal Seal Protection</h3>
+            <p class="text-slateText text-xs sm:text-base 2xl:text-lg mt-1.5 sm:mt-2 max-w-4xl leading-relaxed">
+              Second-skin protective layer applied in sterile conditions prevents scabbing and accelerates epidermal healing within 5-7 days.
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5 sm:gap-3 shrink-0 font-mono text-[10px] sm:text-xs sm:text-sm self-end lg:self-center">
+          <span class="bg-nightSubtle px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg sm:rounded-xl border border-nightBorder text-slateText">HEALING: 5D</span>
+          <span class="bg-accentLime/10 text-accentLime border border-accentLime/30 px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg sm:rounded-xl font-bold">LOCKED</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. ESTIMATOR -->
+  <section id="configurator" class="py-16 sm:py-24 md:py-28 px-4 sm:px-8 lg:px-12 2xl:px-20 max-w-[1720px] mx-auto border-t border-nightBorder z-10 relative">
+    <div class="bg-nightCard border-2 border-nightBorder rounded-3xl p-6 sm:p-10 lg:p-14 2xl:p-16 shadow-card">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-10 sm:mb-14 gap-6 border-b border-nightBorder pb-8">
+        <div>
+          <span class="font-mono text-xs sm:text-sm text-accentLime font-bold tracking-widest">[ 03. INTERACTIVE LAB ]</span>
+          <h2 class="font-extrabold text-2xl sm:text-4xl md:text-5xl 2xl:text-6xl text-white tracking-tight mt-2">
+            Modular Blueprint Estimator
+          </h2>
+        </div>
+        <p class="text-slateText text-sm sm:text-base 2xl:text-lg max-w-xl leading-relaxed">
+          Calculate real-time studio investment for cyber-realism, chrome rendering, and abstract coverage.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12">
+        <div class="lg:col-span-7 space-y-8">
+          <div>
+            <div class="flex justify-between items-center mb-3">
+              <label class="font-mono text-xs uppercase text-slateText font-bold">Estimated Coverage Size</label>
+              <span id="size-display" class="font-mono text-sm sm:text-base text-accentLime font-bold">15 cm (Medium Module)</span>
+            </div>
+            <input type="range" id="size-slider" min="5" max="50" value="15" step="5" class="w-full h-3 bg-nightSubtle rounded-lg cursor-pointer touch-manipulation" oninput="updateCalculation()" />
+            <div class="flex justify-between text-xs font-mono text-slateText/60 mt-2">
+              <span>5cm Flash</span>
+              <span>25cm Half-Sleeve</span>
+              <span>50cm Backpiece</span>
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-mono text-xs uppercase text-slateText font-bold mb-3">Anatomy Sector</label>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono text-xs sm:text-sm">
+              <button onclick="setPlacement('arm', 1.0, this)" class="placement-btn active bg-nightSubtle border border-accentLime text-white p-3.5 rounded-xl font-bold touch-manipulation">Arm / Wrist</button>
+              <button onclick="setPlacement('ribs', 1.3, this)" class="placement-btn bg-nightSubtle border border-nightBorder text-slateText p-3.5 rounded-xl hover:border-white touch-manipulation">Ribs / Torso</button>
+              <button onclick="setPlacement('back', 1.2, this)" class="placement-btn bg-nightSubtle border border-nightBorder text-slateText p-3.5 rounded-xl hover:border-white touch-manipulation">Spine / Back</button>
+              <button onclick="setPlacement('leg', 1.1, this)" class="placement-btn bg-nightSubtle border border-nightBorder text-slateText p-3.5 rounded-xl hover:border-white touch-manipulation">Thigh / Calf</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-mono text-xs uppercase text-slateText font-bold mb-3">Modular Add-ons</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label class="flex items-center justify-between p-4 bg-nightSubtle border border-nightBorder rounded-2xl cursor-pointer hover:border-accentLime/50 transition-colors">
+                <span class="flex items-center gap-3">
+                  <input type="checkbox" id="addon-color" onchange="updateCalculation()" class="w-5 h-5 rounded accent-accentLime">
+                  <span class="text-sm sm:text-base font-bold text-white">Liquid Chrome & Color Pass</span>
+                </span>
+                <span class="font-mono text-xs sm:text-sm text-accentLime">+$120</span>
+              </label>
+
+              <label class="flex items-center justify-between p-4 bg-nightSubtle border border-nightBorder rounded-2xl cursor-pointer hover:border-accentLime/50 transition-colors">
+                <span class="flex items-center gap-3">
+                  <input type="checkbox" id="addon-custom" onchange="updateCalculation()" class="w-5 h-5 rounded accent-accentLime">
+                  <span class="text-sm sm:text-base font-bold text-white">3D Freehand Mapping</span>
+                </span>
+                <span class="font-mono text-xs sm:text-sm text-accentLime">+$90</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-nightSubtle border-2 border-accentLime rounded-3xl p-8 sm:p-10 flex flex-col justify-between shadow-lime-glow">
+          <div class="space-y-6">
+            <div class="flex justify-between items-start border-b border-nightBorder pb-6">
+              <div>
+                <span class="font-mono text-xs text-accentLime uppercase font-bold">ESTIMATED INVESTMENT</span>
+                <div class="font-extrabold text-4xl sm:text-6xl text-white mt-1" id="calc-price">$280</div>
+              </div>
+              <span class="font-mono text-xs bg-nightCard border border-nightBorder px-3 py-1 rounded-lg text-slateText font-bold">SPEC_v2.6</span>
+            </div>
+
+            <div class="space-y-3.5 font-mono text-xs sm:text-sm text-slateText">
+              <div class="flex justify-between">
+                <span>Estimated Duration:</span>
+                <span class="text-white font-bold" id="calc-hours">~ 3.5 Hours</span>
+              </div>
+              <div class="flex justify-between">
+                <span>Passes Breakdown:</span>
+                <span class="text-white font-bold" id="calc-passes">1 Session Pass</span>
+              </div>
+              <div class="flex justify-between">
+                <span>Bio-Lock Dermal Wrap:</span>
+                <span class="text-accentLime font-bold">Included (Free)</span>
+              </div>
+            </div>
+          </div>
+
+          <button onclick="toggleModal(true)" class="w-full mt-8 bg-accentLime hover:bg-accentLime/90 text-nightBase font-sans font-bold py-4 rounded-2xl uppercase tracking-wider transition-colors text-xs sm:text-sm shadow-lime-glow">
+            Lock Configuration
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. MASTERWORK ARCHIVE -->
+  <section id="gallery" class="py-16 sm:py-24 md:py-28 px-4 sm:px-8 lg:px-12 2xl:px-20 max-w-[1720px] mx-auto border-t border-nightBorder z-10 relative">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-16 gap-4 sm:gap-6">
+      <div>
+        <span class="font-mono text-xs sm:text-sm text-accentLime font-bold tracking-widest">[ 04. CURATED ARCHIVE ]</span>
+        <h2 class="font-extrabold text-2xl sm:text-4xl md:text-5xl 2xl:text-6xl text-white tracking-tight mt-1.5 sm:mt-2">Cyber-Realism & Abstract Works</h2>
+      </div>
+      <span class="font-mono text-xs sm:text-sm text-slateText font-medium">100% 1-OF-1 CUSTOM BLUEPRINTS</span>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+      <div class="md:col-span-7 bg-nightCard border border-nightBorder rounded-3xl overflow-hidden h-[340px] sm:h-[440px] md:h-[520px] relative group shadow-card">
+        <img src="https://i.pinimg.com/1200x/5d/99/2e/5d992e7c0767d481ecfcacabb2aacfc3.jpg" 
+             onerror="this.src='https://i.pinimg.com/1200x/5d/99/2e/5d992e7c0767d481ecfcacabb2aacfc3.jpg'"
+             class="tattoo-hd-render w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Cyber-Realism Biomechanical Tattoo" />
+        <div class="absolute inset-0 bg-gradient-to-t from-nightBase/95 via-nightBase/20 to-transparent flex flex-col justify-end p-6 sm:p-10 text-white">
+          <span class="font-mono text-xs uppercase font-bold text-accentLime">Cyber Sigilism // Dark Abstract</span>
+          <h4 class="font-bold text-xl sm:text-3xl uppercase mt-1">Kinetic Cyber-Glyph Shoulder</h4>
+          <p class="text-xs sm:text-sm text-slateText font-mono mt-1">Artist: Ren Sato • 8h session</p>
+        </div>
+      </div>
+
+      <div class="md:col-span-5 bg-nightCard border border-nightBorder rounded-3xl overflow-hidden h-[340px] sm:h-[440px] md:h-[520px] relative group shadow-card">
+        <img src="https://i.pinimg.com/originals/81/15/42/811542571380e2d0149a99b7f68d117c.jpg" 
+             onerror="this.src='https://i.pinimg.com/1200x/81/15/42/811542571380e2d0149a99b7f68d117c.jpg'"
+             class="tattoo-hd-render w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Micro-Realism Target Crosshair Tattoo" />
+        <div class="absolute inset-0 bg-gradient-to-t from-nightBase/95 via-nightBase/20 to-transparent flex flex-col justify-end p-6 sm:p-10 text-white">
+          <span class="font-mono text-xs uppercase font-bold text-accentCoral">Micro-Realism // Target Vector</span>
+          <h4 class="font-bold text-xl sm:text-3xl uppercase mt-1">Optic Gaze & Red Crosshair Script</h4>
+          <p class="text-xs sm:text-sm text-slateText font-mono mt-1">Artist: Maya Lin • 6h session</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. HEALING TIMELINE -->
+  <section id="timeline-section" class="py-16 sm:py-24 md:py-28 px-4 sm:px-8 lg:px-12 2xl:px-20 max-w-[1720px] mx-auto border-t border-nightBorder z-10 relative">
+    <div class="mb-10 sm:mb-16">
+      <span class="font-mono text-xs sm:text-sm text-accentLime font-bold tracking-widest">[ 05. BIO-LOCK RECOVERY ]</span>
+      <h2 class="font-extrabold text-2xl sm:text-4xl md:text-5xl 2xl:text-6xl text-white tracking-tight mt-1.5 sm:mt-2">4-Stage Healing Lifecycle</h2>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="bg-nightCard border border-nightBorder p-6 sm:p-8 rounded-3xl shadow-card flex flex-col justify-between group hover:border-accentLime transition-colors">
+        <div>
+          <div class="font-mono text-xs text-accentLime uppercase font-bold">PHASE 01 // DAY 1-3</div>
+          <h3 class="font-extrabold text-xl sm:text-2xl text-white mt-2">Dermal Lock</h3>
+          <p class="text-slateText text-sm sm:text-base mt-3 leading-relaxed">
+            Sterile polyurethane barrier shields the fresh ink layer while allowing oxygen permeability. Zero leakage, zero friction.
+          </p>
+        </div>
+        <div class="pt-6 mt-6 border-t border-nightBorder/50 font-mono text-xs text-slateText flex items-center gap-2">
+          <i data-lucide="shield" class="w-4 h-4 text-accentLime"></i> ISO Dermal Seal
+        </div>
+      </div>
+
+      <div class="bg-nightCard border border-nightBorder p-6 sm:p-8 rounded-3xl shadow-card flex flex-col justify-between group hover:border-accentCoral transition-colors">
+        <div>
+          <div class="font-mono text-xs text-accentCoral uppercase font-bold">PHASE 02 // DAY 4-7</div>
+          <h3 class="font-extrabold text-xl sm:text-2xl text-white mt-2">Epidermal Renewal</h3>
+          <p class="text-slateText text-sm sm:text-base mt-3 leading-relaxed">
+            Wrap removal and transition to botanical hydrating emulsion. Micro-peeling without scab formation or pigment loss.
+          </p>
+        </div>
+        <div class="pt-6 mt-6 border-t border-nightBorder/50 font-mono text-xs text-slateText flex items-center gap-2">
+          <i data-lucide="droplets" class="w-4 h-4 text-accentCoral"></i> Vitamin E Emulsion
+        </div>
+      </div>
+
+      <div class="bg-nightCard border border-nightBorder p-6 sm:p-8 rounded-3xl shadow-card flex flex-col justify-between group hover:border-accentCyan transition-colors">
+        <div>
+          <div class="font-mono text-xs text-accentCyan uppercase font-bold">PHASE 03 // DAY 14-21</div>
+          <h3 class="font-extrabold text-xl sm:text-2xl text-white mt-2">Carbon Matrix Settle</h3>
+          <p class="text-slateText text-sm sm:text-base mt-3 leading-relaxed">
+            Pigment stabilizes permanently within the dermis layer. Contrast achieves high saturation with deep carbon clarity.
+          </p>
+        </div>
+        <div class="pt-6 mt-6 border-t border-nightBorder/50 font-mono text-xs text-slateText flex items-center gap-2">
+          <i data-lucide="layers" class="w-4 h-4 text-accentCyan"></i> True Pitch Saturation
+        </div>
+      </div>
+
+      <div class="bg-nightCard border border-nightBorder p-6 sm:p-8 rounded-3xl shadow-card flex flex-col justify-between group hover:border-accentLime transition-colors">
+        <div>
+          <div class="font-mono text-xs text-accentLime uppercase font-bold">PHASE 04 // YEAR 1-10+</div>
+          <h3 class="font-extrabold text-xl sm:text-2xl text-white mt-2">Vector Retain</h3>
+          <p class="text-slateText text-sm sm:text-base mt-3 leading-relaxed">
+            Uniform 1.8mm needle penetration prevents ink blowouts, preserving crisp 0.22mm linework indefinitely.
+          </p>
+        </div>
+        <div class="pt-6 mt-6 border-t border-nightBorder/50 font-mono text-xs text-slateText flex items-center gap-2">
+          <i data-lucide="sparkles" class="w-4 h-4 text-accentLime"></i> Free Lifetime Pass
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. RESIDENT MASTERS -->
+  <section id="artists" class="py-16 sm:py-24 md:py-28 px-4 sm:px-8 lg:px-12 2xl:px-20 max-w-[1720px] mx-auto border-t border-nightBorder z-10 relative">
+    <div class="text-center max-w-xl mx-auto mb-10 sm:mb-16 space-y-2">
+      <span class="font-mono text-xs sm:text-sm text-accentLime font-bold tracking-widest">[ 06. RESIDENTS ]</span>
+      <h2 class="font-extrabold text-2xl sm:text-4xl md:text-5xl 2xl:text-6xl text-white tracking-tight">GOINK Guild Masters</h2>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8">
+      <div class="bg-nightCard border border-nightBorder rounded-3xl p-6 sm:p-8 shadow-card hover:border-accentLime transition-colors group">
+        <div class="h-56 sm:h-64 md:h-72 rounded-2xl bg-nightSubtle border border-nightBorder/60 flex flex-col items-center justify-center mb-6 relative overflow-hidden group-hover:border-accentLime/40 transition-colors">
+          <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-nightCard border border-nightBorder flex items-center justify-center text-slateText/50 group-hover:scale-105 group-hover:text-accentLime transition-all duration-300 shadow-inner">
+            <svg class="w-12 h-12 sm:w-16 sm:h-16" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+            </svg>
+          </div>
+          <span class="font-mono text-[10px] text-slateText/40 uppercase tracking-widest mt-4">NO_AVATAR // ML_01</span>
+        </div>
+        <h3 class="font-bold text-2xl sm:text-3xl text-white">Maya Lin</h3>
+        <p class="text-accentLime text-xs sm:text-sm font-mono uppercase mb-2">Micro-Realism & Liquid Chrome</p>
+        <p class="text-slateText text-sm sm:text-base leading-relaxed mb-6">Sub-millimeter anatomical precision, metallic liquid reflections, and fine micro-gradients.</p>
+        <div class="text-xs sm:text-sm font-mono text-slateText border-t border-nightBorder pt-4 flex justify-between">
+          <span>Window: Sep 2026</span>
+          <span class="text-white font-bold">@maya.goink</span>
+        </div>
+      </div>
+
+      <div class="bg-nightCard border border-nightBorder rounded-3xl p-6 sm:p-8 shadow-card hover:border-accentCoral transition-colors group">
+        <div class="h-56 sm:h-64 md:h-72 rounded-2xl bg-nightSubtle border border-nightBorder/60 flex flex-col items-center justify-center mb-6 relative overflow-hidden group-hover:border-accentCoral/40 transition-colors">
+          <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-nightCard border border-nightBorder flex items-center justify-center text-slateText/50 group-hover:scale-105 group-hover:text-accentCoral transition-all duration-300 shadow-inner">
+            <svg class="w-12 h-12 sm:w-16 sm:h-16" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+            </svg>
+          </div>
+          <span class="font-mono text-[10px] text-slateText/40 uppercase tracking-widest mt-4">NO_AVATAR // VV_02</span>
+        </div>
+        <h3 class="font-bold text-2xl sm:text-3xl text-white">Viktor Vance</h3>
+        <p class="text-accentCoral text-xs sm:text-sm font-mono uppercase mb-2 font-bold">Abstract Vectors & Dark Armor</p>
+        <p class="text-slateText text-sm sm:text-base leading-relaxed mb-6">Parametric brutalism, heavy carbon saturation plates, and kinetic scar blast-overs.</p>
+        <div class="text-xs sm:text-sm font-mono text-slateText border-t border-nightBorder pt-4 flex justify-between">
+          <span>Window: Oct 2026</span>
+          <span class="text-white font-bold">@vance.black</span>
+        </div>
+      </div>
+
+      <div class="bg-nightCard border border-nightBorder rounded-3xl p-6 sm:p-8 shadow-card hover:border-accentCyan transition-colors group sm:col-span-2 md:col-span-1">
+        <div class="h-56 sm:h-64 md:h-72 rounded-2xl bg-nightSubtle border border-nightBorder/60 flex flex-col items-center justify-center mb-6 relative overflow-hidden group-hover:border-accentCyan/40 transition-colors">
+          <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-nightCard border border-nightBorder flex items-center justify-center text-slateText/50 group-hover:scale-105 group-hover:text-accentCyan transition-all duration-300 shadow-inner">
+            <svg class="w-12 h-12 sm:w-16 sm:h-16" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+            </svg>
+          </div>
+          <span class="font-mono text-[10px] text-slateText/40 uppercase tracking-widest mt-4">NO_AVATAR // RS_03</span>
+        </div>
+        <h3 class="font-bold text-2xl sm:text-3xl text-white">Ren Sato</h3>
+        <p class="text-accentLime text-xs font-mono uppercase mb-2">Cyber-Realism & Glitch Graphics</p>
+        <p class="text-slateText text-sm sm:text-base leading-relaxed mb-6">Cybernetic hydraulics, holographic glyphs, and high-contrast neo-Tokyo sci-fi realism.</p>
+        <div class="text-xs sm:text-sm font-mono text-slateText border-t border-nightBorder pt-4 flex justify-between">
+          <span>Window: Aug 2026</span>
+          <span class="text-white font-bold">@ren.sato</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. CLIENT SESSION LOGS -->
+  <section id="reviews" class="py-16 sm:py-24 md:py-28 px-4 sm:px-8 lg:px-12 2xl:px-20 max-w-[1720px] mx-auto border-t border-nightBorder z-10 relative">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-16 gap-4 sm:gap-6">
+      <div>
+        <span class="font-mono text-xs sm:text-sm text-accentLime font-bold tracking-widest">[ 07. VERIFIED CLIENT LOGS ]</span>
+        <h2 class="font-extrabold text-2xl sm:text-4xl md:text-5xl 2xl:text-6xl text-white tracking-tight mt-1.5 sm:mt-2">Tested in the Field</h2>
+      </div>
+      <div class="font-mono text-xs sm:text-sm text-slateText">
+        RATING: <span class="text-accentLime font-bold">4.98 / 5.0</span>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="bg-nightCard border border-nightBorder p-6 sm:p-8 rounded-3xl shadow-card flex flex-col justify-between">
+        <div class="space-y-4">
+          <div class="flex justify-between items-center text-xs font-mono">
+            <span class="text-accentLime font-bold">LOG #1048</span>
+            <span class="text-slateText">Abstract Sleeve // 16h</span>
+          </div>
+          <p class="text-white text-sm sm:text-base 2xl:text-lg leading-relaxed">
+            "Viktor created a brutalist abstract glyph sleeve that looks like liquid obsidian molded around my forearm. Truly ahead of its time."
+          </p>
+        </div>
+        <div class="pt-6 border-t border-nightBorder/50 mt-6 flex justify-between items-center text-xs sm:text-sm font-mono text-slateText">
+          <span class="text-white font-bold">Oleg K. (Kyiv)</span>
+          <span>Artist: Viktor Vance</span>
+        </div>
+      </div>
+
+      <div class="bg-nightCard border border-nightBorder p-6 sm:p-8 rounded-3xl shadow-card flex flex-col justify-between">
+        <div class="space-y-4">
+          <div class="flex justify-between items-center text-xs font-mono">
+            <span class="text-accentCoral font-bold">LOG #1052</span>
+            <span class="text-slateText">Spine Matrix // 6h</span>
+          </div>
+          <p class="text-white text-sm sm:text-base 2xl:text-lg leading-relaxed">
+            "Zero pain drama with the Bio-Lock wrap. Maya’s liquid chrome highlights look three-dimensional under direct natural lighting."
+          </p>
+        </div>
+        <div class="pt-6 border-t border-nightBorder/50 mt-6 flex justify-between items-center text-xs sm:text-sm font-mono text-slateText">
+          <span class="text-white font-bold">Daria S. (Lviv)</span>
+          <span>Artist: Maya Lin</span>
+        </div>
+      </div>
+
+      <div class="bg-nightCard border border-nightBorder p-6 sm:p-8 rounded-3xl shadow-card flex flex-col justify-between">
+        <div class="space-y-4">
+          <div class="flex justify-between items-center text-xs font-mono">
+            <span class="text-accentCyan font-bold">LOG #1059</span>
+            <span class="text-slateText">Cyber-Realism Plate // 9h</span>
+          </div>
+          <p class="text-white text-sm sm:text-base 2xl:text-lg leading-relaxed">
+            "The studio looks like a futuristic cleanroom lab. Ren built a cyber-realism arm armor piece that moves naturally with my deltoid muscle."
+          </p>
+        </div>
+        <div class="pt-6 border-t border-nightBorder/50 mt-6 flex justify-between items-center text-xs sm:text-sm font-mono text-slateText">
+          <span class="text-white font-bold">Max V. (Warsaw)</span>
+          <span>Artist: Ren Sato</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. TECHNICAL FAQ -->
+  <section id="faq" class="py-16 sm:py-24 md:py-28 px-4 sm:px-8 lg:px-12 max-w-5xl mx-auto border-t border-nightBorder z-10 relative">
+    <div class="text-center max-w-xl mx-auto mb-10 sm:mb-16 space-y-2">
+      <span class="font-mono text-xs sm:text-sm text-accentLime font-bold tracking-widest">[ 08. TECHNICAL SPECS ]</span>
+      <h2 class="font-extrabold text-2xl sm:text-4xl md:text-5xl text-white tracking-tight">Frequently Answered</h2>
+    </div>
+
+    <div class="space-y-4 font-mono text-xs sm:text-sm">
+      <div class="faq-item bg-nightCard border border-nightBorder rounded-2xl overflow-hidden transition-colors">
+        <button onclick="toggleFaq(this)" class="w-full p-5 sm:p-6 text-left flex justify-between items-center gap-4 font-bold text-white uppercase text-xs sm:text-sm touch-manipulation">
+          <span>01. What is Cyber-Realism & Abstract Tattooing?</span>
+          <i data-lucide="chevron-down" class="w-5 h-5 text-accentLime transition-transform duration-300 shrink-0"></i>
+        </button>
+        <div class="faq-content hidden px-5 sm:px-6 pb-5 sm:pb-6 text-slateText font-sans text-sm sm:text-base leading-relaxed border-t border-nightBorder/40 pt-4">
+          It is an advanced design discipline combining hyper-rendered 3D mechanical structures, reflective liquid chrome gradients, and abstract parametric linework designed strictly to flow with your body's muscle kinematics.
+        </div>
+      </div>
+
+      <div class="faq-item bg-nightCard border border-nightBorder rounded-2xl overflow-hidden transition-colors">
+        <button onclick="toggleFaq(this)" class="w-full p-5 sm:p-6 text-left flex justify-between items-center gap-4 font-bold text-white uppercase text-xs sm:text-sm touch-manipulation">
+          <span>02. Are the inks 100% vegan and hypoallergenic?</span>
+          <i data-lucide="chevron-down" class="w-5 h-5 text-accentLime transition-transform duration-300 shrink-0"></i>
+        </button>
+        <div class="faq-content hidden px-5 sm:px-6 pb-5 sm:pb-6 text-slateText font-sans text-sm sm:text-base leading-relaxed border-t border-nightBorder/40 pt-4">
+          Yes. We exclusively use carbon-pure Dynamic Triple Black and Kuro Sumi imperial pigments. Zero heavy metal binders, cruelty-free, and REACH certified for EU standards.
+        </div>
+      </div>
+
+      <div class="faq-item bg-nightCard border border-nightBorder rounded-2xl overflow-hidden transition-colors">
+        <button onclick="toggleFaq(this)" class="w-full p-5 sm:p-6 text-left flex justify-between items-center gap-4 font-bold text-white uppercase text-xs sm:text-sm touch-manipulation">
+          <span>03. Can you do scars or tattoo cover-ups?</span>
+          <i data-lucide="chevron-down" class="w-5 h-5 text-accentLime transition-transform duration-300 shrink-0"></i>
+        </button>
+        <div class="faq-content hidden px-5 sm:px-6 pb-5 sm:pb-6 text-slateText font-sans text-sm sm:text-base leading-relaxed border-t border-nightBorder/40 pt-4">
+          Yes. Viktor Vance specializes in structural blast-overs and scar re-architecturing using high-saturation blackwork plates and geometric distortion grids.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. FOOTER -->
+  <footer class="border-t border-nightBorder bg-nightCard pt-16 sm:pt-20 pb-10 sm:pb-12 px-4 sm:px-8 lg:px-12 2xl:px-20 z-10 relative">
+    <div class="max-w-[1720px] mx-auto space-y-12 sm:space-y-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center justify-between pb-10 sm:pb-14 border-b border-nightBorder">
+        <div class="lg:col-span-7 space-y-3">
+          <span class="font-extrabold text-3xl sm:text-4xl 2xl:text-5xl tracking-tight text-white uppercase">
+            GOINK ATELIER<span class="text-accentLime">.</span>
+          </span>
+          <p class="text-slateText text-sm sm:text-base 2xl:text-lg max-w-xl leading-relaxed">
+            Next-generation tattoo atelier and custom cyber-realism engineering. Medical cleanroom ISO-9 standard.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 bg-nightSubtle border border-nightBorder p-6 rounded-2xl">
+          <span class="font-mono text-xs uppercase text-white font-bold block mb-2">Telegram Alerts for Flash Slots</span>
+          <form onsubmit="event.preventDefault(); alert('Subscribed! You will receive Telegram notifications.');" class="flex flex-col xs:flex-row gap-2">
+            <input type="text" placeholder="@username" class="bg-nightCard border border-nightBorder rounded-xl px-4 py-3 text-xs sm:text-sm text-white focus:outline-none focus:border-accentLime w-full font-mono" required />
+            <button type="submit" class="bg-accentLime hover:bg-accentLime/90 text-nightBase px-6 py-3 rounded-xl font-bold text-xs uppercase whitespace-nowrap transition-colors shadow-lime-glow">
+              Subscribe
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-8 font-mono text-xs sm:text-sm 2xl:text-base">
+        <div class="space-y-3">
+          <div class="text-white font-bold uppercase font-sans">Location</div>
+          <p class="text-slateText leading-relaxed">Kyiv, Sahaidachnoho 24<br/>(Podil District)</p>
+        </div>
+        <div class="space-y-3">
+          <div class="text-white font-bold uppercase font-sans">Hours</div>
+          <p class="text-slateText leading-relaxed">Tue — Sun: 11:00 — 20:00<br/>(By Appointment)</p>
+        </div>
+        <div class="space-y-3">
+          <div class="text-white font-bold uppercase font-sans">Styles</div>
+          <ul class="space-y-1.5 text-slateText">
+            <li>Cyber-Realism</li>
+            <li>Abstract Vectors</li>
+            <li>Liquid Chrome Inking</li>
+          </ul>
+        </div>
+        <div class="space-y-3">
+          <div class="text-white font-bold uppercase font-sans">Connect</div>
+          <ul class="space-y-1.5 text-slateText">
+            <li><a href="#" class="hover:text-accentLime transition-colors">Instagram</a></li>
+            <li><a href="#" class="hover:text-accentLime transition-colors">Telegram</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 border-t border-nightBorder flex flex-col sm:flex-row justify-between items-center gap-4 font-mono text-xs text-slateText text-center sm:text-left">
+        <div>© 2026 GOINK ATELIER. ALL RIGHTS RESERVED.</div>
+        <div class="flex items-center gap-2 text-accentLime font-semibold">
+          <span class="w-2 h-2 rounded-full bg-accentLime"></span>
+          <span>STUDIO ONLINE</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOOKING MODAL -->
+  <div id="booking-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="bg-nightCard border border-nightBorder w-full max-w-lg rounded-3xl p-6 sm:p-8 md:p-10 relative shadow-card max-h-[90vh] overflow-y-auto">
+      <button onclick="toggleModal(false)" class="absolute top-5 right-5 sm:top-6 sm:right-6 text-slateText hover:text-white">
+        <i data-lucide="x" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+      </button>
+
+      <div class="mb-6">
+        <span class="font-mono text-xs text-accentLime font-bold uppercase tracking-widest">[ BOOKING INITIALIZATION ]</span>
+        <h3 class="font-extrabold text-2xl sm:text-3xl text-white mt-1">Project Brief</h3>
+      </div>
+
+      <form onsubmit="handleFormSubmit(event)" class="space-y-4 font-mono text-xs sm:text-sm">
+        <div>
+          <label class="block uppercase text-slateText mb-1 font-semibold text-xs">Telegram Handle / Phone</label>
+          <input type="text" required placeholder="@username or +380..." class="w-full bg-nightSubtle border border-nightBorder rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accentLime" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block uppercase text-slateText mb-1 font-semibold text-xs">Placement Area</label>
+            <select class="w-full bg-nightSubtle border border-nightBorder rounded-xl px-3.5 py-3 text-white focus:outline-none focus:border-accentLime">
+              <option>Forearm / Wrist</option>
+              <option>Full Arm Sleeve</option>
+              <option>Back / Spine</option>
+              <option>Thigh / Calf</option>
+            </select>
+          </div>
+          <div>
+            <label class="block uppercase text-slateText mb-1 font-semibold text-xs">Artist</label>
+            <select class="w-full bg-nightSubtle border border-nightBorder rounded-xl px-3.5 py-3 text-white focus:outline-none focus:border-accentLime">
+              <option>Maya Lin (Liquid Chrome)</option>
+              <option>Viktor Vance (Abstract Biometrics)</option>
+              <option>Ren Sato (Cyber-Realism)</option>
+              <option>First Available</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block uppercase text-slateText mb-1 font-semibold text-xs">Concept Description</label>
+          <textarea rows="3" placeholder="Describe elements (e.g. cyber mechanical plates, chrome flow, abstract glyphs)..." class="w-full bg-nightSubtle border border-nightBorder rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accentLime"></textarea>
+        </div>
+
+        <button type="submit" class="w-full bg-accentLime text-nightBase font-sans font-bold py-4 rounded-xl uppercase tracking-wider hover:bg-accentLime/90 transition-colors text-xs sm:text-sm mt-2 shadow-lime-glow">
+          Dispatch Application
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  
+</body>
+</html>

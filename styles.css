@@ -1,0 +1,54 @@
+.blueprint-grid {
+      background-size: 32px 32px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    }
+    @media (min-width: 1024px) {
+      .blueprint-grid {
+        background-size: 44px 44px;
+      }
+    }
+
+    .will-snap {
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+    }
+
+    .logo-burger-bar {
+      transition: transform 0.25s ease, opacity 0.25s ease, width 0.25s ease;
+    }
+    .logo-btn:hover .bar-1 { width: 14px; }
+    .logo-btn:hover .bar-2 { width: 10px; }
+
+    .tattoo-hd-render {
+      image-rendering: -webkit-optimize-contrast;
+      image-rendering: crisp-edges;
+      filter: contrast(1.12) brightness(0.96) saturate(1.04);
+      transform: translateZ(0);
+      backface-visibility: hidden;
+    }
+
+    #cursor-spotlight {
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+      background: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(212, 255, 0, 0.08), transparent 75%);
+    }
+
+    .tattoo-letter {
+      opacity: 0;
+      transform: scale(0.94);
+      filter: blur(3px);
+      transition: filter 0.25s ease;
+      will-change: transform, opacity, filter;
+      text-shadow: 0 0 25px rgba(212, 255, 0, 0.7), 0 0 10px rgba(212, 255, 0, 0.45);
+    }
+
+    input[type=range] {
+      accent-color: #D4FF00;
+    }
+
+    html, body {
+      max-width: 100vw;
+      overflow-x: hidden;
+    }
