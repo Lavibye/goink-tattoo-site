@@ -253,25 +253,20 @@ lucide.createIcons();
 
         // 7. FINISH & BUBBLE POP DISAPPEAR
         .to(penHolder.position, {
-          y: "+=0.4",
-          duration: 0.28,
+          y: "+=0.5",
+          duration: 0.25,
           ease: "power2.out"
         }, "+=0.06")
-        .to(penMesh.scale, {
-          x: () => penScale * 1.35,
-          y: () => penScale * 1.35,
-          z: () => penScale * 1.35,
-          duration: 0.15,
-          ease: "power2.out"
-        })
         .to(penMesh.scale, {
           x: 0,
           y: 0,
           z: 0,
-          duration: 0.22,
+          duration: 0.25,
           ease: "back.in(2.2)",
           onComplete: () => {
-            scene.remove(penHolder);
+            if (penHolder.parent) {
+              penHolder.parent.remove(penHolder);
+            }
           }
         });
 
