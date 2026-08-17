@@ -39,7 +39,11 @@
       opacity: 0;
       transform: scale(0.94);
       will-change: transform, opacity;
-      text-shadow: 0 0 16px rgba(212, 255, 0, 0.75), 0 0 6px rgba(212, 255, 0, 0.5);
+    }
+    @media (min-width: 768px) {
+      .tattoo-letter {
+        text-shadow: 0 0 20px rgba(212, 255, 0, 0.5);
+      }
     }
 
     input[type=range] {
